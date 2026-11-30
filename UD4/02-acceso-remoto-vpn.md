@@ -95,6 +95,12 @@ ping -c 2 10.0.20.20
 
 ## Parte 1 · Montar la CA con Easy-RSA y emitir los certificados
 
+flowchart LR
+    G["dmz-vpn<br/>gen-req<br/>(clave + vpn-gw.req)"] -- "vpn-gw.req" --> CA["srv-ca<br/>import-req<br/>sign-req"]
+    T["Cliente<br/>gen-req<br/>(clave + tecnico01.req)"] -- "tecnico01.req" --> CA
+    CA -- "vpn-gw.crt<br/>ca.crt<br/>crl.pem" --> G
+    CA -- "tecnico01.crt<br/>ca.crt" --> T
+
 En la UD3 montaste una CA a mano con openssl. Easy-RSA es un conjunto de scripts del propio proyecto OpenVPN que automatiza esos mismos comandos: tú indicas qué quieres (build-ca, gen-req, sign-req…) y él lanza por debajo los openssl necesarios, en la estructura de carpetas correcta y llevando el registro de todo lo emitido. Es la herramienta habitual para montar la PKI de una VPN.
 
 ### Qué hace Easy-RSA por debajo
