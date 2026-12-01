@@ -129,9 +129,16 @@ Nada de lo que hace es nuevo para ti. Esta tabla relaciona cada orden con lo que
  <img width="811" height="388" alt="image" src="https://github.com/user-attachments/assets/b94d4b42-7585-4679-85fc-fb93a4a0d36b" />
 
 
-
-
 ### Parte 4 · El cliente
 
+Entrega 4. Captura de Initialization Sequence Completed, de ip route (con la ruta a 10.0.20.0/24 por tun0) y del acceso por SSH al HMI.
 
+<img width="696" height="117" alt="image" src="https://github.com/user-attachments/assets/1b0cba7a-c782-4eae-8bb1-76c2d149c422" />
 
+<img width="706" height="201" alt="image" src="https://github.com/user-attachments/assets/0a60d4ec-8c19-4f82-849c-527b299e0d97" />
+
+<img width="688" height="136" alt="image" src="https://github.com/user-attachments/assets/afa16d3c-fd2c-4af9-9d14-7b92b9c092c4" />
+
+Entrega 5. Salida de las pruebas anteriores y una frase que explique por qué el cliente llega al HMI pero no a srv-ca.
+
+<img width="701" height="379" alt="image" src="https://github.com/user-attachments/assets/bc01857c-bac4-4cc1-b94b-e34720c2a9fc" />
