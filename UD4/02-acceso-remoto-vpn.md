@@ -114,9 +114,24 @@ Nada de lo que hace es nuevo para ti. Esta tabla relaciona cada orden con lo que
 <img width="721" height="186" alt="image" src="https://github.com/user-attachments/assets/18d9e104-b70b-442d-967b-b08cf310f23a" />
 
  (b) el contenido de pki/index.txt; 
- 
+
 <img width="833" height="69" alt="image" src="https://github.com/user-attachments/assets/aefe4b1a-543d-4c3c-8ce7-0e7914f1c6d3" />
 
 (c) en dos líneas, qué diferencias hay entre x509-types/server y x509-types/client y por qué importan.
+ 
+### Parte 2 · La pasarela dmz-vpn
+
+ <img width="701" height="448" alt="image" src="https://github.com/user-attachments/assets/7ec280c9-99e9-42bb-bcb8-c1d41491157b" />
+
+
+### Parte 3 · Cortafuegos mínimo en la pasarela
+
+ <img width="811" height="388" alt="image" src="https://github.com/user-attachments/assets/b94d4b42-7585-4679-85fc-fb93a4a0d36b" />
+
+
+
+
+### Parte 4 · El cliente
+
 
 
