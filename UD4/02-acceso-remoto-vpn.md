@@ -95,11 +95,13 @@ ping -c 2 10.0.20.20
 
 ## Parte 1 · Montar la CA con Easy-RSA y emitir los certificados
 
+```mermaid
 flowchart LR
     G["dmz-vpn<br/>gen-req<br/>(clave + vpn-gw.req)"] -- "vpn-gw.req" --> CA["srv-ca<br/>import-req<br/>sign-req"]
     T["Cliente<br/>gen-req<br/>(clave + tecnico01.req)"] -- "tecnico01.req" --> CA
     CA -- "vpn-gw.crt<br/>ca.crt<br/>crl.pem" --> G
     CA -- "tecnico01.crt<br/>ca.crt" --> T
+```
 
 En la UD3 montaste una CA a mano con openssl. Easy-RSA es un conjunto de scripts del propio proyecto OpenVPN que automatiza esos mismos comandos: tú indicas qué quieres (build-ca, gen-req, sign-req…) y él lanza por debajo los openssl necesarios, en la estructura de carpetas correcta y llevando el registro de todo lo emitido. Es la herramienta habitual para montar la PKI de una VPN.
 
@@ -107,6 +109,14 @@ En la UD3 montaste una CA a mano con openssl. Easy-RSA es un conjunto de scripts
 
 Nada de lo que hace es nuevo para ti. Esta tabla relaciona cada orden con lo que hacías en la UD3:
 
+(a) Salida de openssl verify y de -ext extendedKeyUsage para los dos certificados;
 
+<img width="721" height="186" alt="image" src="https://github.com/user-attachments/assets/18d9e104-b70b-442d-967b-b08cf310f23a" />
+
+ (b) el contenido de pki/index.txt; 
+ 
+<img width="833" height="69" alt="image" src="https://github.com/user-attachments/assets/aefe4b1a-543d-4c3c-8ce7-0e7914f1c6d3" />
+
+(c) en dos líneas, qué diferencias hay entre x509-types/server y x509-types/client y por qué importan.
 
 
