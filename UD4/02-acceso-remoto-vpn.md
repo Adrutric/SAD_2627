@@ -142,3 +142,34 @@ Entrega 4. Captura de Initialization Sequence Completed, de ip route (con la rut
 Entrega 5. Salida de las pruebas anteriores y una frase que explique por qué el cliente llega al HMI pero no a srv-ca.
 
 <img width="701" height="379" alt="image" src="https://github.com/user-attachments/assets/bc01857c-bac4-4cc1-b94b-e34720c2a9fc" />
+
+Entrega 6. Las dos capturas y una explicación de la diferencia (confidencialidad).
+
+<img width="645" height="149" alt="image" src="https://github.com/user-attachments/assets/3998a719-bcd2-4e08-8911-1a58dab4cd44" />
+
+<img width="690" height="208" alt="image" src="https://github.com/user-attachments/assets/f5e4f121-bc4c-43e7-b916-552b14aad357" />
+
+Entrega 7. Salida de verify, de pki/index.txt, el intento de reconexión fallido y la línea del registro.
+
+<img width="833" height="93" alt="image" src="https://github.com/user-attachments/assets/a0ca0bfb-54a3-4763-b07f-f343a7d0227a" />
+
+<img width="1285" height="119" alt="image" src="https://github.com/user-attachments/assets/704aeebf-5ddc-411d-a0c9-f64b71cd4790" />
+
+<img width="1122" height="392" alt="image" src="https://github.com/user-attachments/assets/d3fe5f7e-23d9-41c9-9d4e-2dc64103f372" />
+
+<img width="1300" height="125" alt="image" src="https://github.com/user-attachments/assets/3fb5f6fb-8196-4e34-91a1-ef28254d5157" />
+
+
+Un atacante roba tecnico01.key. ¿Qué puede hacer y qué le falta para entrar?
+
+¿Por qué ca.key no sale nunca de srv-ca? ¿Qué podría hacer alguien que la robara?
+
+¿Qué ocurre si la CRL caduca y nadie la renueva?
+
+La ruta del túnel anunciaba toda la LAN. ¿Por qué eso no era un problema? ¿Qué lo habría convertido en uno?
+
+Si cae la propia pasarela, ¿qué consigue el atacante y qué lo frena? Relaciona la respuesta con la DMZ y con los flujos que definiste en la Práctica 1.
+
+Si firmaras el certificado del técnico con sign-req server en lugar de sign-req client, ¿qué podría hacer ese técnico que ahora no puede? ¿Qué mecanismo de OpenVPN lo impediría?
+
+
