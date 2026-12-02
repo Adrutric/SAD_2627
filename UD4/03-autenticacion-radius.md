@@ -1,4 +1,6 @@
 
+# Práctica 3 · Autenticación centralizada con RADIUS en la pasarela
+
 ```mermaid
 sequenceDiagram
     participant T as Técnico (cliente VPN)
@@ -16,25 +18,25 @@ sequenceDiagram
 
 ## Parte 1 · El servidor srv-radius
 
-Entrega 1. Captura de radtest con Access-Accept y otra con Access-Reject, y la línea del registro que explica el rechazo. Tapa la contraseña en la salida de depuración.
+- Entrega 1. Captura de radtest con Access-Accept y otra con Access-Reject, y la línea del registro que explica el rechazo. Tapa la contraseña en la salida de depuración.
 
 
-Parte 2 · Conectar la pasarela con RADIUS
+## Parte 2 · Conectar la pasarela con RADIUS
 
-Entrega 2. server.conf y radiusplugin.cnf de dmz-vpn, con el secreto sustituido por ********, y la captura del journalctl con el plugin cargado.
+- Entrega 2. server.conf y radiusplugin.cnf de dmz-vpn, con el secreto sustituido por ********, y la captura del journalctl con el plugin cargado.
 
-Parte 3 · Conectar y comprobar
+## Parte 3 · Conectar y comprobar
 
-Entrega 4. La tabla rellenada y una captura de la prueba con RADIUS caído.
+- Entrega 4. La tabla rellenada y una captura de la prueba con RADIUS caído.
 
-Entrega 5. Anota qué ocurre y qué nombre aparece en el registro de OpenVPN de dmz-vpn para esa conexión. ¿Es un fallo de la configuración o es el comportamiento esperado? ¿Qué problema de seguridad crea?
+- Entrega 5. Anota qué ocurre y qué nombre aparece en el registro de OpenVPN de dmz-vpn para esa conexión. ¿Es un fallo de la configuración o es el comportamiento esperado? ¿Qué problema de seguridad crea?
 
 
-Parte 4 · Accounting: el registro de quién entró y cuándo
+## Parte 4 · Accounting: el registro de quién entró y cuándo
 
-Entrega 6. Extracto del fichero detail con un Start y un Stop, y una frase sobre su utilidad en un análisis forense (recuerda las fases de la UD1).
+- Entrega 6. Extracto del fichero detail con un Start y un Stop, y una frase sobre su utilidad en un análisis forense (recuerda las fases de la UD1).
 
-Parte 5 · La última prueba: certificado revocado
+## Parte 5 · La última prueba: certificado revocado
 
-Entrega 7. Captura de lo que ves en el cliente y en dmz-vpn, e indica si srv-radius llegó a recibir alguna petición (mira su registro). Explica a qué se debe.
+- Entrega 7. Captura de lo que ves en el cliente y en dmz-vpn, e indica si srv-radius llegó a recibir alguna petición (mira su registro). Explica a qué se debe.
 
