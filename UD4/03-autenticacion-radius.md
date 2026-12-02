@@ -1,4 +1,5 @@
 
+```mermaid
 sequenceDiagram
     participant T as Técnico (cliente VPN)
     participant G as dmz-vpn (OpenVPN + cliente RADIUS)
@@ -11,7 +12,7 @@ sequenceDiagram
     R->>G: 6. Access-Accept o Access-Reject
     G->>T: 7. Túnel establecido, o AUTH_FAILED
     G->>R: 8. Accounting: inicio y fin de sesión (UDP 1813)
-
+```
 
 ## Parte 1 · El servidor srv-radius
 
