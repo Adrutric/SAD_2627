@@ -18,6 +18,68 @@ sequenceDiagram
 
 ## Parte 1 · El servidor srv-radius
 
+### 1.1 Direccionamiento
+
+Configura el adaptador de net-lan con 10.0.20.40/24, como hiciste en el apartado 0.2 de la Práctica 2. Comprueba que srv-radius ve a la pasarela:
+
+ip -br a
+ping -c2 10.0.20.1
+
+### 1.2 Instalar FreeRADIUS y conocer sus ficheros
+
+sudo apt update
+sudo apt install -y freeradius freeradius-utils
+sudo systemctl stop freeradius
+
+Trampa clásica. En la carpeta hay también un fichero llamado users. FreeRADIUS 3 no lo lee (queda de versiones antiguas). Los usuarios van en mods-config/files/authorize. Si pones ahí el usuario y no en users, funciona; si lo pones en users, el servidor  esponde Access-Reject y no te dice por qué.
+
+### 1.3 Declarar dmz-vpn como cliente RADIUS
+
+Genera un secreto aleatorio largo. No lo inventes tú: tiene que ser imposible de adivinar.
+
+openssl rand -base64 24
+Anótalo en un sitio fuera de tu repositorio: lo necesitarás en srv-radius y en dmz-vpn. Añade al final de /etc/freeradius/3.0/clients.conf:
+
+client dmz-vpn {
+    ipaddr    = 10.0.20.1
+    secret    = EL_SECRETO_QUE_HAS_GENERADO
+    shortname = dmz-vpn
+}
+
+| Línea | Qué hace|
+| --- | --- |
+| client dmz-vpn { … } | Da de alta a un cliente RADIUS. El nombre es solo una etiqueta |
+| ipaddr = 10.0.20.1 | Solo acepta peticiones que vengan de esa IP. Cualquier otro origen se ignora aunque conozca el secreto
+| secret | La clave compartida entre las dos máquinas. Sirve para comprobar que la petición viene de quien dice y para ocultar la contraseña del usuario dentro del paquete
+| shortname | Nombre corto que verás en los registros
+
+Hay otra entrada, client localhost, que usaremos para probar desde la propia máquina. Trae el secreto testing123, que es público (viene en la documentación). Cámbialo por otro secreto aleatorio distinto del anterior:
+
+sudo nano /etc/freeradius/3.0/clients.conf    # busca "client localhost" y edita su secret
+
+### 1.4 Dar de alta usuarios
+
+Edita /etc/freeradius/3.0/mods-config/files/authorize y añade al principio, antes de cualquier otra línea:
+
+tecnico01   Cleartext-Password := "CONTRASEÑA_DE_TECNICO01"
+tecnico02   Cleartext-Password := "CONTRASEÑA_DE_TECNICO02"
+
+Cada línea es: nombre de usuario, y a continuación el dato contra el que se comparará lo que envíe el usuario. Cleartext-Password := "…" significa «la contraseña es esta, guardada en texto plano». Elige contraseñas que cumplan la política
+
+### 1.5 Probar el servidor antes de conectar nada
+
+Primero se prueba cada pieza por separado. Abre dos terminales en srv-radius.
+
+Terminal 1: arranca el servidor en primer plano y modo depuración, y espera a ver Ready to process requests.
+
+sudo freeradius -X
+
+Terminal 2: haz una petición como si fueras un NAS. La sintaxis de radtest es radtest USUARIO CONTRASEÑA SERVIDOR PUERTO SECRETO:
+
+radtest tecnico01 'CONTRASEÑA_DE_TECNICO01' 127.0.0.1 0 SECRETO_DE_LOCALHOST
+Haz tres pruebas y observa las dos terminales:
+
+
 - Entrega 1. Captura de radtest con Access-Accept y otra con Access-Reject, y la línea del registro que explica el rechazo. Tapa la contraseña en la salida de depuración.
 
 
