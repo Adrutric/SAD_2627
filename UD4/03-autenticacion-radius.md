@@ -82,6 +82,13 @@ Haz tres pruebas y observa las dos terminales:
 
 - Entrega 1. Captura de radtest con Access-Accept y otra con Access-Reject, y la línea del registro que explica el rechazo. Tapa la contraseña en la salida de depuración.
 
+<img width="740" height="195" alt="image" src="https://github.com/user-attachments/assets/eccc819f-9c43-4ca4-ac60-165033501cfe" />
+
+
+<img width="791" height="216" alt="image" src="https://github.com/user-attachments/assets/e941c1d4-f34d-48d5-9c86-33cc6aaafb83" />
+
+<img width="759" height="399" alt="image" src="https://github.com/user-attachments/assets/38eff28b-d5a9-443d-ba9a-f234f2779f0a" />
+
 
 ## Parte 2 · Conectar la pasarela con RADIUS
 
