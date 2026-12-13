@@ -115,14 +115,16 @@ Haz tres pruebas y observa las dos terminales:
 
 | Prueba | Qué cambias | Lo que ves en el cliente | Lo que ves en el servidor |
 | --- | --- | --- | --- |
-| Contraseña mala | Usuario correcto, contraseña incorrecta	| -- | -- |
-| Usuario inexistente | Un usuario que no está en authorize	| -- | -- |
-| Sin contraseña | Quita auth-user-pass de cliente.conf (y devuélvelo después)	| -- | -- |
-| RADIUS caído | sudo systemctl stop freeradius en srv-radius, y conecta con todo correcto | -- | -- |
+| Contraseña mala | Usuario correcto, contraseña incorrecta	| AUTH: Received control message: AUTH_FAILED | Error: RADIUS-PLUGIN: BACKGROUND AUTH: Auth failed!. |
+| Usuario inexistente | Un usuario que no está en authorize	| AUTH_FAILED | TLS Auth Error: Auth Username/Password verification failed for peer SENT CONTROL [tecnico03]: 'AUTH_FAILED' |
+| Sin contraseña | Quita auth-user-pass de cliente.conf (y devuélvelo después)	| TLS key negotiation failed to occur within 60 seconds y TLS handshake failed | Auth Username/Password was not provided by peer |
+| RADIUS caído | sudo systemctl stop freeradius en srv-radius, y conecta con todo correcto | AUTH_FAILED | Got no response from radius server |
 
+<img width="1021" height="427" alt="image" src="https://github.com/user-attachments/assets/ff7da06f-a4f0-47d3-b42e-0511b0173bef" />
 
 - Entrega 5. Anota qué ocurre y qué nombre aparece en el registro de OpenVPN de dmz-vpn para esa conexión. ¿Es un fallo de la configuración o es el comportamiento esperado? ¿Qué problema de seguridad crea?
 
+TLS: Username/Password authentication succeeded for username 'tecnico02', es el comportamiento esperado porque radius no revisa el certificado, comprueba que el usuario y la contraseña que pones sea la correcta, esto genera un problema de seguridad por que cualquier persona con un certificado valido y que conozca un usuario y contraseña de cualquier otra persona podra pasar la autenticacion de radius aunque no sea el certificado de la persona que dice ser
 
 ## Parte 4 · Accounting: el registro de quién entró y cuándo
 
