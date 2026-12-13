@@ -138,3 +138,10 @@ Esto permite ver quien se conecta, a que hora se conecta, a que se conecta y des
 
 - Entrega 7. Captura de lo que ves en el cliente y en dmz-vpn, e indica si srv-radius llegó a recibir alguna petición (mira su registro). Explica a qué se debe.
 
+<img width="828" height="527" alt="image" src="https://github.com/user-attachments/assets/feaaedfb-fc02-44dd-a7fc-9b797f4fbd1c" />
+
+<img width="1276" height="321" alt="image" src="https://github.com/user-attachments/assets/930cb061-5d57-447b-8d88-2197337f7079" />
+
+El srv-radius no ha recibido ninguna peticion, y eso es por que el srv-vpn al detectar que el certificado ya no es valido no continua con la petición de verificación para no dar pistas de por que ha fallado 
+
+<img width="673" height="196" alt="image" src="https://github.com/user-attachments/assets/77599b22-1af2-44fd-b9f9-b543b5aec549" />
