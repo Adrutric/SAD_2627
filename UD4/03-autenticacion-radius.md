@@ -94,6 +94,13 @@ Haz tres pruebas y observa las dos terminales:
 
 - Entrega 2. server.conf y radiusplugin.cnf de dmz-vpn, con el secreto sustituido por ********, y la captura del journalctl con el plugin cargado.
 
+<img width="649" height="401" alt="image" src="https://github.com/user-attachments/assets/6a348713-38b2-4ef7-9a2f-1d79de1c3d1a" />
+
+<img width="434" height="331" alt="image" src="https://github.com/user-attachments/assets/5bd76f58-bcb6-4669-8a4f-9d534866111a" />
+
+<img width="1265" height="383" alt="image" src="https://github.com/user-attachments/assets/cf6e5a6d-bcc9-4884-853c-5e02b909445b" />
+
+
 ## Parte 3 · Conectar y comprobar
 
 - Entrega 4. La tabla rellenada y una captura de la prueba con RADIUS caído.
