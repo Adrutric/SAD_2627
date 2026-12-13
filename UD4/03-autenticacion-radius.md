@@ -113,6 +113,14 @@ Haz tres pruebas y observa las dos terminales:
 
 - Entrega 4. La tabla rellenada y una captura de la prueba con RADIUS caído.
 
+| Prueba | Qué cambias | Lo que ves en el cliente | Lo que ves en el servidor |
+| --- | --- | --- | --- |
+| Contraseña mala | Usuario correcto, contraseña incorrecta	| -- | -- |
+| Usuario inexistente | Un usuario que no está en authorize	| -- | -- |
+| Sin contraseña | Quita auth-user-pass de cliente.conf (y devuélvelo después)	| -- | -- |
+| RADIUS caído | sudo systemctl stop freeradius en srv-radius, y conecta con todo correcto | -- | -- |
+
+
 - Entrega 5. Anota qué ocurre y qué nombre aparece en el registro de OpenVPN de dmz-vpn para esa conexión. ¿Es un fallo de la configuración o es el comportamiento esperado? ¿Qué problema de seguridad crea?
 
 
