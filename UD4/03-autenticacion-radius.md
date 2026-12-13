@@ -103,6 +103,14 @@ Haz tres pruebas y observa las dos terminales:
 
 ## Parte 3 · Conectar y comprobar
 
+- Entrega 3. Una captura de las tres ventanas que muestre la misma conexión vista desde los tres extremos.
+
+<img width="743" height="186" alt="image" src="https://github.com/user-attachments/assets/ad9c6c74-9134-4d01-bbe4-99ba9e666d07" />
+
+<img width="1231" height="217" alt="image" src="https://github.com/user-attachments/assets/59d28e90-3cb9-4fae-bf76-61e6258595d5" />
+
+<img width="1282" height="791" alt="image" src="https://github.com/user-attachments/assets/07df0af1-d298-4301-beee-0dee8383020d" />
+
 - Entrega 4. La tabla rellenada y una captura de la prueba con RADIUS caído.
 
 - Entrega 5. Anota qué ocurre y qué nombre aparece en el registro de OpenVPN de dmz-vpn para esa conexión. ¿Es un fallo de la configuración o es el comportamiento esperado? ¿Qué problema de seguridad crea?
