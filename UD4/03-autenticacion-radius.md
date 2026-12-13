@@ -130,6 +130,10 @@ TLS: Username/Password authentication succeeded for username 'tecnico02', es el 
 
 - Entrega 6. Extracto del fichero detail con un Start y un Stop, y una frase sobre su utilidad en un análisis forense (recuerda las fases de la UD1).
 
+<img width="555" height="511" alt="image" src="https://github.com/user-attachments/assets/04560bfa-6cfb-4011-976e-12c7f2a26513" />
+
+Esto permite ver quien se conecta, a que hora se conecta, a que se conecta y desde donde se conecta
+
 ## Parte 5 · La última prueba: certificado revocado
 
 - Entrega 7. Captura de lo que ves en el cliente y en dmz-vpn, e indica si srv-radius llegó a recibir alguna petición (mira su registro). Explica a qué se debe.
