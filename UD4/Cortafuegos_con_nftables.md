@@ -39,6 +39,9 @@ AL FINAL:
 sudo nft add chain inet practica input '{ policy drop ; }'
 sudo nft -a list ruleset
 ```
+
+<img width="564" height="173" alt="image" src="https://github.com/user-attachments/assets/53501220-63ee-403a-b56a-6174116e228d" />
+
 ¿qué habría pasado si hubieras puesto policy drop antes de la regla 2?
 que no hubiera perdido el acceso y tendría que acceder de manera manual con la consola directamente sobre la maquina para establecer las reglas del firewall 
 
@@ -68,5 +71,80 @@ cliente puede abrir conexiones a srv-hmi solo al puerto 8080/tcp.
 cliente puede hacer ping a srv-hmi.
 Todo lo demás entre EXT y LAN se descarta.
 
+| # | Origen | Protocolo / puerto | Acción | Motivo |
+| --- | --- | --- | --- | --- |
+| 1 | cualquiera (conexiones ya aceptadas) | estado established,related | accept | Que vuelvan las respuestas |
+| 2 |	cliente al puerto 8080 | tcp:8080 | accept | Solo el cliente puede acceder al puerto de la web |
+| 3 | ping (echo-request) | cliente | accept | Solo el cliente puede hacer ping al servidor hmi  |				
+| 4 | descartar el resto | política | drop | todo lo demás se descarta  |	
+
 ## B.2 Escribirlas
+
+sudo nft add chain inet practica forward '{ type filter hook forward priority 0 ; policy accept ; }'
+sudo nft add rule inet practica forward ct state established,related accept
+sudo nft add rule inet practica forward ip saddr 203.0.113.50 tcp dport 8080 accept
+sudo nft add rule inet practica forward ip saddr 203.0.113.50 icmp type echo-request accept
+sudo nft add chain inet practica forward '{ policy drop ; }'
+sudo nft -a list ruleset
+
+Añade tus reglas (de nuevo la política va al final: sudo nft add chain inet practica forward '{ policy drop ; }'). Después, desde cliente:
+
+curl -m 5 http://10.0.20.20:8080/
+
+<img width="606" height="202" alt="image" src="https://github.com/user-attachments/assets/7df2162a-6a18-4769-a5b5-7863af39f7ed" />
+
+ping -c 2 10.0.20.20
+
+<img width="642" height="179" alt="image" src="https://github.com/user-attachments/assets/906f44c7-1c75-4f11-a3aa-6ec2605a9f2a" />
+
+nmap -Pn -p 22,8080 10.0.20.20
+
+<img width="633" height="225" alt="image" src="https://github.com/user-attachments/assets/a6259f2f-e72e-41ad-b8f6-f44d25b187b9" />
+
+Todo debe comportarse según el listado. Pega la salida de nft -a list chain inet practica forward.
+
+<img width="651" height="164" alt="image" src="https://github.com/user-attachments/assets/c697c73d-c850-4711-9a04-8878aade00ef" />
+
+## B.3 Qué pasa si falta la regla de estado
+
+En srv-hmi, deja tcpdump escuchando:
+sudo tcpdump -ni any tcp port 8080
+
+<img width="788" height="63" alt="image" src="https://github.com/user-attachments/assets/d39456b1-f9cd-428f-b81a-b106b27211b9" />
+
+En dmz-vpn, borra solo la regla 1 (las respuestas). Para ello necesitas su handle:
+
+sudo nft -a list chain inet practica forward
+
+sudo nft delete rule inet practica forward handle <número>
+
+<img width="651" height="179" alt="image" src="https://github.com/user-attachments/assets/ce9a9b3f-7d65-481a-94d0-477181a6384d" />
+
+En cliente: curl -m 5 http://10.0.20.20:8080/
+
+<img width="611" height="78" alt="image" src="https://github.com/user-attachments/assets/126a9df9-5651-485e-a952-e991b3258c8e" />
+
+Responde: 
+¿qué ve el cliente?
+Que se termina el tiempo de espera 
+
+¿Qué ves en tcpdump?
+que si que llega la petición y intenta contestar
+
+¿Llega el SYN a srv-hmi?
+Sí
+
+¿Qué hace srv-hmi y por qué no llega la respuesta? Pega la captura.
+
+Por que al eliminar la regla que permite que hayan renvíos al llegar la respuesta al firewal y no cumplir ninguna norma se descarta la respuesta del servidor al cliente
+
+<img width="948" height="315" alt="image" src="https://github.com/user-attachments/assets/c2558310-028c-4060-8d00-8b1d82a90a91" />
+
+Vuelve a insertar la regla al principio de la cadena (nft insert rule ...) y comprueba que vuelve a funcionar.
+
+<img width="873" height="169" alt="image" src="https://github.com/user-attachments/assets/dae3f625-f19f-4488-994d-2d042af20087" />
+
+<img width="666" height="182" alt="image" src="https://github.com/user-attachments/assets/b7d90933-4b28-4b47-b7d0-b6efabbfee1a" />
+
+## B.4 DROP frente a REJECT
 
