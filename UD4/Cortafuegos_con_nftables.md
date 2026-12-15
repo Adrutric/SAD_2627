@@ -171,3 +171,38 @@ Y en la LAN reject with tcp reset por que el rechazo es al instante
 
 ## B.5 Contadores y registro
 
+Añade al final de forward (antes de que la política descarte) una regla que cuente y registre lo descartado, con límite:
+
+<img width="941" height="197" alt="image" src="https://github.com/user-attachments/assets/926fd613-5edb-4d62-8238-69df1eff0a00" />
+
+Haz un nmap -Pn -p 20-30 10.0.20.20 desde cliente y revisa:
+
+<img width="643" height="385" alt="image" src="https://github.com/user-attachments/assets/dceae872-b8e2-4421-b4f7-5cf977526ac2" />
+
+sudo journalctl -k | grep FW-DROP
+
+<img width="1278" height="202" alt="image" src="https://github.com/user-attachments/assets/bb83d890-4d47-40d2-abd3-4c7d2ed4996f" />
+
+sudo nft list chain inet practica forward
+
+<img width="956" height="181" alt="image" src="https://github.com/user-attachments/assets/e43d28ce-9277-48fc-8380-cdad7d595e26" />
+
+Pega una línea del registro y explica qué es cada campo (IN, OUT, SRC, DST, PROTO, DPT). Indica qué cuenta el counter.
+
+dic 15 00:22:00 dmz-vpn kernel: FW-DROP-FWD: IN=enp0s9 OUT=enp0s8 MAC=08:00:27:c0:11:64:08:00:27:7c:cb:ef:08:00 SRC=203.0.113.50 DST=10.0.20.20 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=20470 DF PROTO=TCP SPT=50346 DPT=23 WINDOW=64240 RES=0x00 SYN URGP=0
+
+in es la interfaz de entrada, este caso la enp0s9
+
+out es la interfaz de salida, en este caso la enp0s8
+
+src es la ip de origen, este caso la 203.0.113.50
+
+dst es la de destino, este caso la 10.0.20.20
+
+proto es el protocolo de transporte que usa este caso tcp
+
+dpt es el puerto de destino al que intenta conectarse este caso el 23
+
+
+# Parte C · Fichero y persistencia
+
