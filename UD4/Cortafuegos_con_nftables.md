@@ -81,10 +81,15 @@ Todo lo demás entre EXT y LAN se descarta.
 ## B.2 Escribirlas
 
 sudo nft add chain inet practica forward '{ type filter hook forward priority 0 ; policy accept ; }'
+
 sudo nft add rule inet practica forward ct state established,related accept
+
 sudo nft add rule inet practica forward ip saddr 203.0.113.50 tcp dport 8080 accept
+
 sudo nft add rule inet practica forward ip saddr 203.0.113.50 icmp type echo-request accept
+
 sudo nft add chain inet practica forward '{ policy drop ; }'
+
 sudo nft -a list ruleset
 
 Añade tus reglas (de nuevo la política va al final: sudo nft add chain inet practica forward '{ policy drop ; }'). Después, desde cliente:
@@ -203,6 +208,7 @@ proto es el protocolo de transporte que usa este caso tcp
 
 dpt es el puerto de destino al que intenta conectarse este caso el 23
 
+counter cuento los paquetes a los que se les aplicas la regla 
 
 # Parte C · Fichero y persistencia
 
