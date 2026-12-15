@@ -148,3 +148,26 @@ Vuelve a insertar la regla al principio de la cadena (nft insert rule ...) y com
 
 ## B.4 DROP frente a REJECT
 
+Añade al final de forward una regla de prueba para el puerto 22 de srv-hmi y comprueba desde cliente. Hazlo tres veces, cambiando la acción (drop, reject, reject with tcp reset). Borra la regla anterior entre prueba y prueba.
+
+sudo nft add rule inet practica forward ip daddr 10.0.20.20 tcp dport 22 drop
+
+sudo nft add rule inet practica forward ip daddr 10.0.20.20 tcp dport 22 reject
+
+sudo nft add rule inet practica forward ip daddr 10.0.20.20 tcp dport 22 reject with tcp reset
+
+Mide el tiempo con time.
+| Acción | curl: ¿cuánto tarda? ¿qué error? | nmap: estado del puerto |
+| --- | --- | --- |
+| drop | curl: (28) Connection timed out after 5003 milliseconds | <img width="631" height="197" alt="image" src="https://github.com/user-attachments/assets/013e9b79-39e9-41c9-991f-7d89b8ac7f60" />  |
+| reject | curl: (7) Failed to connect to 10.0.20.20 port 22 after 3 ms: Could not connect to server | <img width="636" height="201" alt="image" src="https://github.com/user-attachments/assets/95481437-f52f-4f6e-9107-d0e9aece215c" /> |
+| reject with tcp reset | curl: (7) Failed to connect to 10.0.20.20 port 22 after 1 ms: Could not connect to server | <img width="636" height="205" alt="image" src="https://github.com/user-attachments/assets/14b56194-45ac-4be1-9703-fb900bf47b8a" />  |
+
+Responde: ¿cuál de las tres elegirías hacia Internet? 
+Para internete elejiria el drop para que el fallo fuera por Timeout y asi que no se sepa si hay algo escuchando 
+
+¿Y hacia los usuarios de la LAN? Razónalo.
+Y en la LAN reject with tcp reset por que el rechazo es al instante 
+
+## B.5 Contadores y registro
+
