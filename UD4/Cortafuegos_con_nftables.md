@@ -206,3 +206,63 @@ dpt es el puerto de destino al que intenta conectarse este caso el 23
 
 # Parte C · Fichero y persistencia
 
+Todo lo hecho en terminal se pierde al reiniciar. Pásalo a un fichero.
+
+Genera un fichero con tus reglas finales en dmz-vpn, ~/practica4.nft, con esta estructura (completa lo que falta con tu tabla A + B):
+
+<img width="792" height="414" alt="image" src="https://github.com/user-attachments/assets/64dce2e1-bf70-458d-8e0e-e157384e99f3" />
+
+
+Comprueba la sintaxis sin aplicar: sudo nft -c -f ~/practica4.nft
+
+<img width="388" height="74" alt="image" src="https://github.com/user-attachments/assets/cb4c8b42-7378-43c5-82b2-8f3654a4cddc" />
+
+Introduce un error a propósito (una palabra mal escrita), vuelve a comprobar y pega el mensaje. Corrígelo.
+
+<img width="590" height="114" alt="image" src="https://github.com/user-attachments/assets/25bc0e94-d7a7-4673-a59f-d701bd927608" />
+
+<img width="376" height="64" alt="image" src="https://github.com/user-attachments/assets/8c29545b-dd37-4c07-bb45-4d928f2bd5ec" />
+
+Cárgalo: sudo nft -f ~/practica4.nft y repite una prueba de la parte A y otra de la B.
+
+<img width="393" height="70" alt="image" src="https://github.com/user-attachments/assets/ab6a73ba-fbb8-40fd-9ffd-c34a08445156" />
+
+Parte A
+
+<img width="678" height="533" alt="image" src="https://github.com/user-attachments/assets/1df30314-24b2-45d5-be17-51a836376409" />
+
+----
+
+Parte B
+
+<img width="759" height="501" alt="image" src="https://github.com/user-attachments/assets/8edeb6a4-e8d5-4634-9d56-8d769ed5c7da" />
+
+<img width="660" height="416" alt="image" src="https://github.com/user-attachments/assets/7e4e8811-1ae1-43d1-aa36-7bd725843110" />
+
+----
+
+Responde: ¿qué ventaja tiene cargar el fichero entero frente a ir añadiendo reglas una a una?
+Que el fichero hace que se queden guardadas aunque se apague o reinicie el equipo y de una en una se borran al apagar o reiniciar 
+
+# Parte D · Caza de errores
+
+
+# Preguntas de reflexión
+
+- ¿Por qué las reglas que protegen a srv-hmi van en forward y no en input?
+
+
+- ¿Qué significa que "el primer veredicto gana"? Pon un ejemplo de tu práctica.
+
+
+- En B.3 el fallo se ve en el servidor y no en el cliente. ¿Qué herramienta usaste para verlo y por qué es importante saber dónde mirar?
+
+
+- ¿Qué diferencia hay entre nmap mostrando filtered y closed? ¿Qué información le das a un atacante en cada caso?
+
+
+- Si mañana añades un servicio nuevo en srv-hmi, ¿qué tendrías que tocar en el cortafuegos? ¿Y si lo olvidas?
+
+
+- ¿Por qué se comprueba un fichero con nft -c antes de cargarlo?
+
