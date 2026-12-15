@@ -399,19 +399,22 @@ Al terminar, restaura el estado de la Práctica 2: sudo nft -f ~/ruleset-p2.nft 
 # Preguntas de reflexión
 
 - ¿Por qué las reglas que protegen a srv-hmi van en forward y no en input?
-
+por que las del input son las que afectan directamente a la maquina que hace de firewall mientras que las forward son las que afectan a los otros 
 
 - ¿Qué significa que "el primer veredicto gana"? Pon un ejemplo de tu práctica.
-
+Que la primera que se cumpla es la que aplica, por ejemplo en el error de ejercicio anterior se aplicaba antes del drop de el rango de ip donde estaba el cliente que debía poder acceder a la web, y como se aplicaba antes nunca iba a poder llegar a la web
 
 - En B.3 el fallo se ve en el servidor y no en el cliente. ¿Qué herramienta usaste para verlo y por qué es importante saber dónde mirar?
+journalctl por que muestra los registros y marca el error
 
-
-- ¿Qué diferencia hay entre nmap mostrando filtered y closed? ¿Qué información le das a un atacante en cada caso?
-
+- ¿Qué diferencia hay entre nmap mostrando filtered y closed?
+filterd es que el firewall corto la petición mientras que closed es que esta cerrado o no hay nada detrás 
+  
+- ¿Qué información le das a un atacante en cada caso?
+con el filterd que hay algo pero que el cortafuegos lo portege y con close no sabe si es que esta desactivado o que no hay nada ahi
 
 - Si mañana añades un servicio nuevo en srv-hmi, ¿qué tendrías que tocar en el cortafuegos? ¿Y si lo olvidas?
-
+añadir una nueva regla al archivo .nft para que el cortafuego aplique las reglas que se designen a ese servicio, si lo olvidas tienes una posible entrada para un atacante ya que no hay nada que limite ese puerto
 
 - ¿Por qué se comprueba un fichero con nft -c antes de cargarlo?
-
+para comprobar si la sintaxis de las reglas esta bien o falla algo 
