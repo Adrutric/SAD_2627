@@ -246,6 +246,149 @@ Que el fichero hace que se queden guardadas aunque se apague o reinicie el equip
 
 # Parte D · Caza de errores
 
+Un compañero ha escrito este fichero para que cliente pueda entrar por SSH a dmz-vpn (22/tcp), hacer ping y abrir la web de srv-hmi (8080/tcp). No funciona. Guárdalo como ~/roto.nft y cárgalo (ajusta los nombres de interfaz):
+
+#!/usr/sbin/nft -f
+flush ruleset
+
+define EXT     = "enp0s8"
+define LAN     = "enp0s9"
+define CLIENTE = 203.0.113.50
+define HMI     = 10.0.20.20
+
+table inet practica {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    iifname $LAN tcp dport 22 counter accept
+    iifname $EXT icmp type echo-request counter accept
+  }
+
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ip saddr 203.0.113.0/24 counter drop
+    ip saddr $CLIENTE ip daddr $HMI tcp dport 8080 counter accept
+  }
+}
+
+Carga el fichero y anota los síntomas desde cliente: ping, ssh/nmap al 22 y web al 8080.
+
+<img width="382" height="101" alt="image" src="https://github.com/user-attachments/assets/4f8df235-5858-494a-ab77-9059c613a7c9" />
+
+<img width="691" height="130" alt="image" src="https://github.com/user-attachments/assets/75ea79c7-ed3c-49ef-abb7-6ed2555d6bbe" />
+
+<img width="644" height="207" alt="image" src="https://github.com/user-attachments/assets/7981f7c6-7b24-4b3d-b35f-ed7eadd04ab5" />
+
+<img width="676" height="231" alt="image" src="https://github.com/user-attachments/assets/3729d3a9-2fda-4d56-89cc-147265fce81a" />
+
+Usa sudo nft list ruleset (con los contadores) y tcpdump en srv-hmi para localizar cada error. Hay más de uno, y alguno solo se ve después de arreglar el anterior.
+
+<img width="878" height="268" alt="image" src="https://github.com/user-attachments/assets/0bc1e89f-c257-4c44-b4fe-2a8bd55527ed" />
+
+ping ah dmz falla por que tiene configurado para que escuche solo por la interna y por eso falla con el cliente
+
+<img width="653" height="126" alt="image" src="https://github.com/user-attachments/assets/9340a27f-5f82-44cf-b828-2a819599cc87" />
+
+Pero el ssh funciona por que si que esta escuchando por la interfaz externa que es la que llega del cliente
+
+<img width="683" height="170" alt="image" src="https://github.com/user-attachments/assets/4e27c23a-f72d-4b55-91e0-b08996d20811" />
+
+En srv-hmi
+
+El curl no llega 
+
+<img width="631" height="64" alt="image" src="https://github.com/user-attachments/assets/93f687b2-374d-473f-a2f7-06d94bce1fbc" />
+
+el ping tampoco va 
+
+<img width="702" height="163" alt="image" src="https://github.com/user-attachments/assets/0a912f3b-b94f-4345-b63c-9f717eb5a316" />
+
+ssh tampoco funciona 
+
+<img width="613" height="88" alt="image" src="https://github.com/user-attachments/assets/44643bc9-9345-4773-a698-dbe9bd303c63" />
+
+
+Corrige uno por uno, probando tras cada cambio.
+
+#!/usr/sbin/nft -f
+
+flush ruleset
+
+define EXT     = "enp0s9"
+
+define LAN     = "enp0s8"
+
+define CLIENTE = 203.0.113.50
+
+define HMI     = 10.0.20.20
+
+table inet practica {
+
+  chain input {
+  
+    type filter hook input priority 0; policy drop;
+    
+    ct state established,related accept
+    
+    iifname $LAN tcp dport 22 counter accept
+    
+    iifname $EXT tcp dport 22 counter accept
+    
+    iifname $LAN icmp type echo-request counter accept
+    
+    iifname $EXT icmp type echo-request counter accept
+    
+  }
+
+  chain forward {
+  
+    type filter hook forward priority 0; policy drop;
+    
+    ct state established,related accept
+    
+    ip saddr $CLIENTE ip daddr $HMI tcp dport 8080 counter accept
+    
+    ip saddr 203.0.113.0/24 counter drop
+    
+  }
+}
+
+En tu documento, para cada error: síntoma, cómo lo descubriste (qué comando), causa y arreglo.
+
+define EXT     = "enp0s9"
+
+define LAN     = "enp0s8"
+
+estaban invertidas, al revisar la configuración de las maquinas e di cuenta, esto causa que no se aplique las restricciones a quien toca
+----
+
+  iifname $LAN tcp dport 22 counter accept
+  
+  iifname $EXT tcp dport 22 counter accept
+  
+  iifname $LAN icmp type echo-request counter accept
+  
+  iifname $EXT icmp type echo-request counter accept
+
+  no se especifica como que se quiere hacer, si se puede administrar desde fuera y desde dentro y si se quiere que conteste al ping desde fuera y dentro, lo descubri con ping y al conectarme por ssh, esto hacia confuso lo que busca permitir y negar
+
+  ----
+
+  type filter hook forward priority 0; policy drop;
+    
+  ct state established,related accept
+    
+  ip saddr $CLIENTE ip daddr $HMI tcp dport 8080 counter accept
+    
+  ip saddr 203.0.113.0/24 counter drop
+
+  El orden es importante porque estabas negando antes de permitir y por eso el curl no funcionaba 
+  
+
+Al terminar, restaura el estado de la Práctica 2: sudo nft -f ~/ruleset-p2.nft y comprueba que la VPN vuelve a funcionar.
+
+<img width="846" height="386" alt="image" src="https://github.com/user-attachments/assets/31f0e84d-561e-41c5-9d42-3c6adc4efeaa" />
+
 
 # Preguntas de reflexión
 
